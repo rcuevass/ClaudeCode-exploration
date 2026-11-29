@@ -45,6 +45,7 @@ cd ClaudeCode-exploration
 ```text
 .
 ├── .gitignore   # Python-oriented ignore rules
+├── CLAUDE.md    # Project guidance loaded by Claude Code
 ├── LICENSE      # MIT license
 └── README.md    # This file
 ```
