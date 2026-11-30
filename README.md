@@ -17,7 +17,7 @@ This repo is a safe place to experiment with Claude Code, from the CLI or the VS
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- Python 3 (the `.gitignore` is set up for Python projects)
+- [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer
 - Claude Code: see the [installation guide](https://docs.claude.com/en/docs/claude-code)
 
 ### Clone the repository
@@ -26,6 +26,10 @@ This repo is a safe place to experiment with Claude Code, from the CLI or the VS
 git clone https://github.com/rcuevass/ClaudeCode-exploration.git
 cd ClaudeCode-exploration
 ```
+
+### Set up the environment
+
+See [SETUP.md](SETUP.md) to create and activate the `claude-code-explore` virtual environment and install the dependencies.
 
 ### Launch Claude Code
 
@@ -44,10 +48,15 @@ cd ClaudeCode-exploration
 
 ```text
 .
-├── .gitignore   # Python-oriented ignore rules
-├── CLAUDE.md    # Project guidance loaded by Claude Code
-├── LICENSE      # MIT license
-└── README.md    # This file
+├── .gitignore              # Python-oriented ignore rules
+├── CLAUDE.md               # Project guidance loaded by Claude Code
+├── LICENSE                 # MIT license
+├── README.md               # This file
+├── SETUP.md                # Environment setup guide (uv virtual environment)
+├── pyproject.toml          # Project metadata and dependencies for uv
+├── business_days.py        # Example script: count weekdays between two dates
+├── test_business_days.py   # pytest tests for business_days.py
+└── uv.lock                 # Pinned dependency versions (managed by uv)
 ```
 
 ## Branches

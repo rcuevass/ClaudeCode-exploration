@@ -8,9 +8,10 @@ This is a sandbox for experimenting with Claude Code. Nothing here is production
 
 ## Stack
 
-- Python 3 (the `.gitignore` is Python-oriented).
-- There is no application code, dependency manifest, or test suite yet.
-- Prefer the standard library. If you add a script, add `pytest` tests next to it (for example `test_<name>.py`).
+- Python 3.12+, managed with [uv](https://docs.astral.sh/uv/). Dependencies live in `pyproject.toml`; `uv.lock` pins versions and is committed.
+- The local virtual environment is `claude-code-explore/` (gitignored). See `SETUP.md` to create and activate it.
+- Install or update dependencies with `uv sync --active`; add new ones with `uv add <pkg>` (or `uv add --dev <pkg>`). Don't use `pip install` directly.
+- Prefer the standard library. If you add a script, add `pytest` tests next to it (for example `test_<name>.py`) and run them with `pytest -q`.
 
 ## Environment
 
