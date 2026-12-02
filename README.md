@@ -43,11 +43,15 @@ See [SETUP.md](SETUP.md) to create and activate the `claude-code-explore` virtua
 - Switch to plan mode and ask for a feature, then review the plan before approving it.
 - Run `/init` to generate a `CLAUDE.md` with project guidance.
 - Run `/code-review` on your changes before committing.
+- Ask "Use the code-reviewer agent to review business_days.py" to try the project's read-only subagent.
 
 ## Repository structure
 
 ```text
 .
+├── .claude/
+│   └── agents/
+│       └── code-reviewer.md  # Read-only review subagent (bugs + readability)
 ├── .gitignore              # Python-oriented ignore rules
 ├── CLAUDE.md               # Project guidance loaded by Claude Code
 ├── LICENSE                 # MIT license
