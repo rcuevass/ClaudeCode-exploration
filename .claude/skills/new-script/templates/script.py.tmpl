@@ -1,0 +1,52 @@
+"""{{One-line purpose of the script.}}
+
+{{Optional: key rules or assumptions a caller must know.}}
+
+Usage:
+    python {{name}}.py {{ARGS}}
+"""
+
+import argparse
+import sys
+
+
+def {{function_name}}({{params}}) -> {{return_type}}:
+    """{{What the function computes, in one sentence.}}
+
+    Args:
+        {{param}}: {{Meaning, units, and accepted range.}}
+
+    Returns:
+        {{What is returned.}}
+
+    Raises:
+        ValueError: {{When the input is invalid.}}
+    """
+    {{implementation}}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the command-line interface.
+
+    Args:
+        argv: Arguments without the program name; defaults to ``sys.argv[1:]``.
+
+    Returns:
+        The process exit code (0 on success).
+    """
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    {{parser.add_argument(...) calls}}
+    args = parser.parse_args(argv)
+
+    try:
+        result = {{function_name}}({{args...}})
+    except ValueError as exc:
+        # parser.error prints usage and exits with code 2, which is friendlier than a traceback.
+        parser.error(str(exc))
+
+    print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -10,4 +10,6 @@ dependencies = []
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
-testpaths = ["."]
+# Globs instead of "." because pytest skips dot-folders when recursing and drops explicit
+# paths nested under another testpath, which would hide the skill helper tests.
+testpaths = ["test_*.py", ".claude/skills/*/scripts"]

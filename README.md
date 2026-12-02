@@ -44,14 +44,19 @@ See [SETUP.md](SETUP.md) to create and activate the `claude-code-explore` virtua
 - Run `/init` to generate a `CLAUDE.md` with project guidance.
 - Run `/code-review` on your changes before committing.
 - Ask "Use the code-reviewer agent to review business_days.py" to try the project's read-only subagent.
+- Run `/new-script a script that converts Celsius to Fahrenheit` (or just ask for a new script) to see a project skill scaffold code and tests.
+- Run `/repo-check` before committing to run the tests, check this README's structure, and draft a commit message.
 
 ## Repository structure
 
 ```text
 .
 ├── .claude/
-│   └── agents/
-│       └── code-reviewer.md  # Read-only review subagent (bugs + readability)
+│   ├── agents/
+│   │   └── code-reviewer.md  # Read-only review subagent (bugs + readability)
+│   └── skills/
+│       ├── new-script/       # Skill: scaffold a script + tests from bundled templates
+│       └── repo-check/       # Skill (/repo-check only): tests, README check, commit message
 ├── .gitignore              # Python-oriented ignore rules
 ├── CLAUDE.md               # Project guidance loaded by Claude Code
 ├── LICENSE                 # MIT license

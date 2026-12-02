@@ -1,0 +1,37 @@
+"""Tests for {{name}}.py."""
+
+import pytest
+
+from {{name}} import {{function_name}}, main
+
+
+def test_normal_case():
+    assert {{function_name}}({{typical input}}) == {{expected}}
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        {{(boundary_input, expected), ...}}
+    ],
+)
+def test_edge_cases(value, expected):
+    assert {{function_name}}(value) == expected
+
+
+def test_invalid_input_raises():
+    with pytest.raises(ValueError):
+        {{function_name}}({{invalid input}})
+
+
+def test_main_prints_result(capsys):
+    assert main([{{valid args}}]) == 0
+    assert capsys.readouterr().out.strip() == "{{expected output}}"
+
+
+@pytest.mark.parametrize("argv", [[], [{{invalid args}}]])
+def test_main_rejects_bad_arguments(argv):
+    # argparse reports usage errors by exiting with status 2.
+    with pytest.raises(SystemExit) as excinfo:
+        main(argv)
+    assert excinfo.value.code == 2
